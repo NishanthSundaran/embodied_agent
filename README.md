@@ -186,4 +186,4 @@ nishanth_embodied_agent/
 
 ## Author
 
-Nishanth Sundaran — MSc AI thesis on HRI with force feedback on UR3e.
+Nishanth Sundaran — M.Eng AI thesis on HRI with force feedback on UR3e.
