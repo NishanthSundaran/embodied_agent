@@ -1,0 +1,31 @@
+agent:
+  ros__parameters:
+    # --- LLM planner ---
+    llm_model: "claude-sonnet-4-6"
+    vlm_model: "claude-sonnet-4-6"
+    max_iterations: 12            # cap on tool-use loop per command
+    # Anthropic API key is read from the ANTHROPIC_API_KEY environment variable.
+
+    # --- Motion defaults ---
+    planning_group: "ur3e_manipulator"
+    end_effector_link: "tool0"
+    planning_frame: "base_link"
+    velocity_scaling: 0.3
+    acceleration_scaling: 0.3
+    pick_approach_height_m: 0.08   # above object along +Z before grasp
+    place_approach_height_m: 0.08
+
+    # --- Gripper (Robotiq 2F-140 in sim) ---
+    gripper_topic: "/robotiq_group_position_controller/commands"
+    gripper_open_value: 0.0
+    gripper_close_value: 0.55      # partial close = tight grip on small objects
+
+    # --- Perception ---
+    rgb_topic: "/realsense/image"
+    depth_topic: "/realsense/depth_image"
+    camera_info_topic: "/realsense/camera_info"
+    camera_frame: "camera_depth_optical_frame"
+
+    # --- Safety ---
+    protective_stop_topic: "/safety/protective_stop"
+    proximity_scale_topic: "/proximity/scale"

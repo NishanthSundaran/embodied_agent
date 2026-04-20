@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nishanth_embodied_agent</name>
+  <version>0.1.0</version>
+  <description>
+    Embodied LLM agent for the UR3e. Natural-language commands are planned by
+    Claude with tool use, grounded via a VLM over the RealSense RGB-D stream,
+    and executed on MoveIt 2. Simulation-first in Gazebo.
+  </description>
+  <maintainer email="sundharnishanth@gmail.com">Nishanth Sundaran</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>moveit_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <exec_depend>ur3e_moveit_config</exec_depend>
+  <exec_depend>ur_description_gz</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
