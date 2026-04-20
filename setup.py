@@ -14,7 +14,15 @@ setup(
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
         ('share/' + package_name + '/config', glob('config/*.yaml')),
     ],
-    install_requires=['setuptools', 'anthropic', 'numpy', 'opencv-python'],
+    install_requires=[
+        'setuptools',
+        'anthropic',
+        # cv_bridge on ROS 2 Humble is built against numpy 1.x; numpy 2
+        # triggers "_ARRAY_API not found" and then a SIGSEGV in the
+        # agent. opencv-python 4.11+ pulls numpy>=2, so pin it too.
+        'numpy<2',
+        'opencv-python<4.11',
+    ],
     zip_safe=True,
     maintainer='Nishanth Sundaran',
     maintainer_email='sundharnishanth@gmail.com',
