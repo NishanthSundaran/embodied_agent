@@ -26,11 +26,18 @@ class AgentCLI(Node):
         self._done = threading.Event()
         self._last_activity = time.time()
 
-        self.create_timer(0.5, self._send_once)
+        self._send_deadline = time.time() + 10.0
+        self.create_timer(0.2, self._send_once)
         self.create_timer(1.0, self._idle_check)
 
     def _send_once(self):
         if getattr(self, "_sent", False):
+            return
+        if self._pub.get_subscription_count() < 1:
+            if time.time() > self._send_deadline:
+                print("[cli] no subscriber on /agent/command after 10s; "
+                      "is the agent node running?", file=sys.stderr)
+                self._done.set()
             return
         msg = String(data=self._command)
         self._pub.publish(msg)
